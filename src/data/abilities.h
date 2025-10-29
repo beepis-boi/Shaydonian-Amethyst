@@ -2601,4 +2601,12 @@ const struct Ability gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeSwapped = TRUE,
         .cantBeTraced = TRUE,
     },
+
+    [ABILITY_MYSTIC_INFERNO] =
+    {
+        .name = _("Mystic Inferno"),
+        .description = COMPOUND_STRING("Scorches any foe that hits you."),
+        .aiRating = 1,
+    },
+
 };

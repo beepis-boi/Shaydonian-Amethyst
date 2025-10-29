@@ -2933,6 +2933,7 @@ extern const u32 gBattleAnimBgTilemap_InAir[];
 extern const u32 gBattleAnimBgTilemap_Aurora[];
 extern const u32 gBattleAnimBgTilemap_Fissure[];
 extern const u32 gBattleAnimBgPalette_SludgeWave[];
+extern const u32 gBattleAnimBgPalette_Slurry[];
 extern const u32 gBattleAnimBgImage_Aeroblast[];
 extern const u32 gBattleAnimBgPalette_Aeroblast[];
 extern const u32 gBattleAnimBgTilemap_Aeroblast[];

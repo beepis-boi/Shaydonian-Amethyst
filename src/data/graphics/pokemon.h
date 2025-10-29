@@ -695,6 +695,12 @@ const u8 gMonFootprint_QuestionMark[] = INCBIN_U8("graphics/pokemon/question_mar
     const u8 gMonFootprint_Zubat[] = INCBIN_U8("graphics/pokemon/zubat/footprint.1bpp");
 #endif //P_FOOTPRINTS
 
+    const u32 gMonFrontPic_Crobat_Mystic[] = INCBIN_U32("graphics/pokemon/crobat_mystic/anim_front.4bpp.lz");
+    const u32 gMonPalette_Crobat_Mystic[] = INCBIN_U32("graphics/pokemon/crobat_mystic/normal.gbapal.lz");
+    const u32 gMonBackPic_Crobat_Mystic[] = INCBIN_U32("graphics/pokemon/crobat_mystic/back.4bpp.lz");
+    const u32 gMonShinyPalette_Crobat_Mystic[] = INCBIN_U32("graphics/pokemon/crobat_mystic/shiny.gbapal.lz");
+    const u8 gMonIcon_Crobat_Mystic[] = INCBIN_U8("graphics/pokemon/crobat_mystic/icon.4bpp");
+
     const u32 gMonFrontPic_ZubatF[] = INCBIN_U32("graphics/pokemon/zubat/anim_frontf.4bpp.lz");
     const u32 gMonBackPic_ZubatF[] = INCBIN_U32("graphics/pokemon/zubat/backf.4bpp.lz");
 
@@ -716,8 +722,9 @@ const u8 gMonFootprint_QuestionMark[] = INCBIN_U8("graphics/pokemon/question_mar
     const u32 gMonBackPic_Crobat[] = INCBIN_U32("graphics/pokemon/crobat/back.4bpp.lz");
     const u32 gMonShinyPalette_Crobat[] = INCBIN_U32("graphics/pokemon/crobat/shiny.gbapal.lz");
     const u8 gMonIcon_Crobat[] = INCBIN_U8("graphics/pokemon/crobat/icon.4bpp");
+
 #if P_FOOTPRINTS
-    const u8 gMonFootprint_Crobat[] = INCBIN_U8("graphics/pokemon/crobat/footprint.1bpp");
+    const u8 gMonFootprint_Crobat[] = INCBIN_U8("graphics/pokemon/crobat_mystic/footprint.1bpp");
 #endif //P_FOOTPRINTS
 #endif //P_GEN_2_CROSS_EVOS
 #endif //P_FAMILY_ZUBAT
@@ -13049,6 +13056,12 @@ const u8 gMonFootprint_QuestionMark[] = INCBIN_U8("graphics/pokemon/question_mar
     // const u8 gMonFootprint_Pecharunt[] = INCBIN_U8("graphics/pokemon/pecharunt/footprint.1bpp");
 #endif //P_FOOTPRINTS
 #endif //P_FAMILY_PECHARUNT
+
+    const u32 gMonFrontPic_Infinitum[] = INCBIN_U32("graphics/pokemon/infinitum/anim_front.4bpp.lz");
+    const u32 gMonPalette_Infinitum[] = INCBIN_U32("graphics/pokemon/infinitum/normal.gbapal.lz");
+    const u32 gMonBackPic_Infinitum[] = INCBIN_U32("graphics/pokemon/infinitum/back.4bpp.lz");
+    const u32 gMonShinyPalette_Infinitum[] = INCBIN_U32("graphics/pokemon/infinitum/shiny.gbapal.lz");
+    const u8 gMonIcon_Infinitum[] = INCBIN_U8("graphics/pokemon/infinitum/icon.4bpp");
 
     const u32 gMonFrontPic_Egg[] = INCBIN_U32("graphics/pokemon/egg/anim_front.4bpp.lz");
     const u32 gMonPalette_Egg[] = INCBIN_U32("graphics/pokemon/egg/normal.gbapal.lz");

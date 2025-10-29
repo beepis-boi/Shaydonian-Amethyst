@@ -172,6 +172,7 @@ struct ProtectStruct
     u16 pranksterElevated:1;
     u16 quickDraw:1;
     u16 beakBlastCharge:1;
+    u16 eeriePlasmaCharge:1;
     u16 quash:1;
     u16 shellTrap:1;
     u16 maxGuarded:1;

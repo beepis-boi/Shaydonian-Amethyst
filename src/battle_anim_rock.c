@@ -312,6 +312,18 @@ const struct SpriteTemplate gStealthRockSpriteTemplate =
     .callback = AnimStealthRock,
 };
 
+
+const struct SpriteTemplate gCoralShotTemplate =
+{
+    .tileTag = ANIM_TAG_STEALTH_ROCK,
+    .paletteTag = ANIM_TAG_PINK_CLOUD,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimStealthRock,
+};
+
 static const union AffineAnimCmd sSpriteAffineAnim_CrushGripHandEnemyAttack[] =
 {
 	AFFINEANIMCMD_FRAME(0, 0, 96, 1), //180 degree turn

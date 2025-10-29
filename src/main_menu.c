@@ -38,6 +38,7 @@
 #include "title_screen.h"
 #include "window.h"
 #include "mystery_gift_menu.h"
+#include <strings.h>
 
 /*
  * Main menu state machine
@@ -232,6 +233,8 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8);
 static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void);
 static void Task_NewGameBirchSpeech_CreateNameYesNo(u8);
 static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8);
+static void Task_NewGameBirchSpeech_Gay(u8);
+static void Task_NewGameBirchSpeech_Not_Straight(u8);
 void CreateYesNoMenuParameterized(u8, u8, u16, u16, u8, u8);
 static void Task_NewGameBirchSpeech_SlidePlatformAway2(u8);
 static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8);
@@ -587,10 +590,10 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     FreeAllSpritePalettes();
     if (returningFromOptionsMenu)
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK); // fade to black
-    else
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_WHITEALPHA); // fade to white
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sMainMenuBgTemplates, ARRAY_COUNT(sMainMenuBgTemplates));
+        else
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_WHITEALPHA); // fade to white
+            ResetBgsAndClearDma3BusyFlags(0);
+        InitBgsFromTemplates(0, sMainMenuBgTemplates, ARRAY_COUNT(sMainMenuBgTemplates));
     ChangeBgX(0, 0, BG_COORD_SET);
     ChangeBgY(0, 0, BG_COORD_SET);
     ChangeBgX(1, 0, BG_COORD_SET);
@@ -649,8 +652,8 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
                 tMenuType = HAS_SAVED_GAME;
                 if (IsMysteryGiftEnabled())
                     tMenuType++;
-                gTasks[taskId].func = Task_MainMenuCheckBattery;
-                break;
+            gTasks[taskId].func = Task_MainMenuCheckBattery;
+            break;
             case SAVE_STATUS_CORRUPT:
                 CreateMainMenuErrorWindow(gText_SaveFileErased);
                 tMenuType = HAS_NO_SAVED_GAME;
@@ -662,7 +665,7 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
                 tMenuType = HAS_SAVED_GAME;
                 if (IsMysteryGiftEnabled() == TRUE)
                     tMenuType++;
-                break;
+            break;
             case SAVE_STATUS_EMPTY:
             default:
                 tMenuType = HAS_NO_SAVED_GAME;
@@ -971,90 +974,90 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                         break;
                 }
                 break;
-            case HAS_SAVED_GAME:
-                switch (gTasks[taskId].tCurrItem)
-                {
-                    case 0:
-                    default:
-                        action = ACTION_CONTINUE;
-                        break;
-                    case 1:
-                        action = ACTION_NEW_GAME;
-                        break;
-                    case 2:
-                        action = ACTION_OPTION;
-                        break;
-                }
-                break;
-            case HAS_MYSTERY_GIFT:
-                switch (gTasks[taskId].tCurrItem)
-                {
-                    case 0:
-                    default:
-                        action = ACTION_CONTINUE;
-                        break;
-                    case 1:
-                        action = ACTION_NEW_GAME;
-                        break;
-                    case 2:
-                        action = ACTION_MYSTERY_GIFT;
-                        if (!wirelessAdapterConnected)
+                    case HAS_SAVED_GAME:
+                        switch (gTasks[taskId].tCurrItem)
                         {
-                            action = ACTION_INVALID;
-                            gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
+                            case 0:
+                            default:
+                                action = ACTION_CONTINUE;
+                                break;
+                            case 1:
+                                action = ACTION_NEW_GAME;
+                                break;
+                            case 2:
+                                action = ACTION_OPTION;
+                                break;
                         }
                         break;
-                    case 3:
-                        action = ACTION_OPTION;
-                        break;
-                }
-                break;
-            case HAS_MYSTERY_EVENTS:
-                switch (gTasks[taskId].tCurrItem)
-                {
-                    case 0:
-                    default:
-                        action = ACTION_CONTINUE;
-                        break;
-                    case 1:
-                        action = ACTION_NEW_GAME;
-                        break;
-                    case 2:
-                        if (gTasks[taskId].tWirelessAdapterConnected)
-                        {
-                            action = ACTION_MYSTERY_GIFT;
-                            if (!wirelessAdapterConnected)
-                            {
-                                action = ACTION_INVALID;
-                                gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
-                            }
-                        }
-                        else if (wirelessAdapterConnected)
-                        {
-                            action = ACTION_INVALID;
-                            gTasks[taskId].tMenuType = HAS_SAVED_GAME;
-                        }
-                        else
-                        {
-                            action = ACTION_EREADER;
-                        }
-                        break;
-                    case 3:
-                        if (wirelessAdapterConnected)
-                        {
-                            action = ACTION_INVALID;
-                            gTasks[taskId].tMenuType = HAS_MYSTERY_GIFT;
-                        }
-                        else
-                        {
-                            action = ACTION_MYSTERY_EVENTS;
-                        }
-                        break;
-                    case 4:
-                        action = ACTION_OPTION;
-                        break;
-                }
-                break;
+                            case HAS_MYSTERY_GIFT:
+                                switch (gTasks[taskId].tCurrItem)
+                                {
+                                    case 0:
+                                    default:
+                                        action = ACTION_CONTINUE;
+                                        break;
+                                    case 1:
+                                        action = ACTION_NEW_GAME;
+                                        break;
+                                    case 2:
+                                        action = ACTION_MYSTERY_GIFT;
+                                        if (!wirelessAdapterConnected)
+                                        {
+                                            action = ACTION_INVALID;
+                                            gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
+                                        }
+                                        break;
+                                    case 3:
+                                        action = ACTION_OPTION;
+                                        break;
+                                }
+                                break;
+                                    case HAS_MYSTERY_EVENTS:
+                                        switch (gTasks[taskId].tCurrItem)
+                                        {
+                                            case 0:
+                                            default:
+                                                action = ACTION_CONTINUE;
+                                                break;
+                                            case 1:
+                                                action = ACTION_NEW_GAME;
+                                                break;
+                                            case 2:
+                                                if (gTasks[taskId].tWirelessAdapterConnected)
+                                                {
+                                                    action = ACTION_MYSTERY_GIFT;
+                                                    if (!wirelessAdapterConnected)
+                                                    {
+                                                        action = ACTION_INVALID;
+                                                        gTasks[taskId].tMenuType = HAS_NO_SAVED_GAME;
+                                                    }
+                                                }
+                                                else if (wirelessAdapterConnected)
+                                                {
+                                                    action = ACTION_INVALID;
+                                                    gTasks[taskId].tMenuType = HAS_SAVED_GAME;
+                                                }
+                                                else
+                                                {
+                                                    action = ACTION_EREADER;
+                                                }
+                                                break;
+                                            case 3:
+                                                if (wirelessAdapterConnected)
+                                                {
+                                                    action = ACTION_INVALID;
+                                                    gTasks[taskId].tMenuType = HAS_MYSTERY_GIFT;
+                                                }
+                                                else
+                                                {
+                                                    action = ACTION_MYSTERY_EVENTS;
+                                                }
+                                                break;
+                                            case 4:
+                                                action = ACTION_OPTION;
+                                                break;
+                                        }
+                                        break;
         }
         ChangeBgY(0, 0, BG_COORD_SET);
         ChangeBgY(1, 0, BG_COORD_SET);
@@ -1144,22 +1147,22 @@ static void Task_DisplayMainMenuInvalidActionError(u8 taskId)
             }
             gTasks[taskId].tCurrItem++;
             break;
-        case 1:
-            if (!gPaletteFade.active)
-                gTasks[taskId].tCurrItem++;
-            break;
-        case 2:
-            RunTextPrinters();
-            if (!IsTextPrinterActive(7))
-                gTasks[taskId].tCurrItem++;
-            break;
-        case 3:
-            if (JOY_NEW(A_BUTTON | B_BUTTON))
-            {
-                PlaySE(SE_SELECT);
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-                gTasks[taskId].func = Task_HandleMainMenuBPressed;
-            }
+                case 1:
+                    if (!gPaletteFade.active)
+                        gTasks[taskId].tCurrItem++;
+        break;
+                case 2:
+                    RunTextPrinters();
+                    if (!IsTextPrinterActive(7))
+                        gTasks[taskId].tCurrItem++;
+        break;
+                case 3:
+                    if (JOY_NEW(A_BUTTON | B_BUTTON))
+                    {
+                        PlaySE(SE_SELECT);
+                        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+                        gTasks[taskId].func = Task_HandleMainMenuBPressed;
+                    }
     }
 }
 
@@ -1191,69 +1194,69 @@ static void HighlightSelectedMainMenuItem(u8 menuType, u8 selectedMenuItem, s16 
                     break;
             }
             break;
-        case HAS_SAVED_GAME:
-            switch (selectedMenuItem)
-            {
-                case 0:
-                default:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
+                case HAS_SAVED_GAME:
+                    switch (selectedMenuItem)
+                    {
+                        case 0:
+                        default:
+                            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
+                            break;
+                        case 1:
+                            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
+                            break;
+                        case 2:
+                            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
+                            break;
+                    }
                     break;
-                case 1:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
-                    break;
-                case 2:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
-                    break;
-            }
-            break;
-        case HAS_MYSTERY_GIFT:
-            switch (selectedMenuItem)
-            {
-                case 0:
-                default:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
-                    break;
-                case 1:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
-                    break;
-                case 2:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
-                    break;
-                case 3:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5));
-                    break;
-            }
-            break;
-        case HAS_MYSTERY_EVENTS:
-            switch (selectedMenuItem)
-            {
-                case 0:
-                default:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
-                    break;
-                case 1:
-                    if (isScrolled)
-                        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3) - MENU_SCROLL_SHIFT);
-                    else
-                        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
-                    break;
-                case 2:
-                    if (isScrolled)
-                        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4) - MENU_SCROLL_SHIFT);
-                    else
-                        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
-                    break;
-                case 3:
-                    if (isScrolled)
-                        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5) - MENU_SCROLL_SHIFT);
-                    else
-                        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5));
-                    break;
-                case 4:
-                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(6) - MENU_SCROLL_SHIFT);
-                    break;
-            }
-            break;
+                        case HAS_MYSTERY_GIFT:
+                            switch (selectedMenuItem)
+                            {
+                                case 0:
+                                default:
+                                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
+                                    break;
+                                case 1:
+                                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
+                                    break;
+                                case 2:
+                                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
+                                    break;
+                                case 3:
+                                    SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5));
+                                    break;
+                            }
+                            break;
+                                case HAS_MYSTERY_EVENTS:
+                                    switch (selectedMenuItem)
+                                    {
+                                        case 0:
+                                        default:
+                                            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
+                                            break;
+                                        case 1:
+                                            if (isScrolled)
+                                                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3) - MENU_SCROLL_SHIFT);
+                                        else
+                                            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
+                                        break;
+                                        case 2:
+                                            if (isScrolled)
+                                                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4) - MENU_SCROLL_SHIFT);
+                                        else
+                                            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
+                                        break;
+                                        case 3:
+                                            if (isScrolled)
+                                                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5) - MENU_SCROLL_SHIFT);
+                                        else
+                                            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5));
+                                        break;
+                                        case 4:
+                                            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(6) - MENU_SCROLL_SHIFT);
+                                            break;
+                                    }
+                                    break;
     }
 }
 
@@ -1379,7 +1382,7 @@ static void Task_NewGameBirchSpeechSub_InitPokeBall(u8 taskId)
     gSprites[spriteId].invisible = FALSE;
     gSprites[spriteId].data[0] = 0;
 
-    CreatePokeballSpriteToReleaseMon(spriteId, gSprites[spriteId].oam.paletteNum, 112, 58, 0, 0, 32, PALETTES_BG, SPECIES_LOTAD);
+    CreatePokeballSpriteToReleaseMon(spriteId, gSprites[spriteId].oam.paletteNum, 112, 58, 0, 0, 32, PALETTES_BG, SPECIES_KINGLER);
     gTasks[taskId].func = Task_NewGameBirchSpeechSub_WaitForLotad;
     gTasks[sBirchSpeechMainTaskId].tTimer = 0;
 }
@@ -1394,8 +1397,8 @@ static void Task_NewGameBirchSpeechSub_WaitForLotad(u8 taskId)
         case 0:
             if (sprite->callback != SpriteCallbackDummy)
                 return;
-            sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
-            break;
+        sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+        break;
         case 1:
             if (gTasks[sBirchSpeechMainTaskId].tTimer >= 96)
             {
@@ -1512,15 +1515,15 @@ static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
     {
         case MALE:
             PlaySE(SE_SELECT);
-            gSaveBlock2Ptr->playerGender = gender;
+            gSaveBlock2Ptr->playerGender = MALE;
             NewGameBirchSpeech_ClearGenderWindow(1, 1);
-            gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_Gay;
             break;
         case FEMALE:
             PlaySE(SE_SELECT);
-            gSaveBlock2Ptr->playerGender = gender;
+            gSaveBlock2Ptr->playerGender = MALE;
             NewGameBirchSpeech_ClearGenderWindow(1, 1);
-            gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_Not_Straight;
             break;
     }
     gender2 = Menu_GetCursorPos();
@@ -1531,6 +1534,24 @@ static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
         NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 0);
         gTasks[taskId].func = Task_NewGameBirchSpeech_SlideOutOldGenderSprite;
     }
+}
+
+static void Task_NewGameBirchSpeech_Gay(u8 taskId)
+{
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, gText_Birch_Gay);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint;
+
+}
+
+static void Task_NewGameBirchSpeech_Not_Straight(u8 taskId)
+{
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, gText_Birch_NotStraight);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint;
+
 }
 
 static void Task_NewGameBirchSpeech_SlideOutOldGenderSprite(u8 taskId)
@@ -1881,7 +1902,7 @@ static void SpriteCB_MovePlayerDownWhileShrinking(struct Sprite *sprite)
 
 static u8 NewGameBirchSpeech_CreateLotadSprite(u8 x, u8 y)
 {
-    return CreateMonPicSprite_Affine(SPECIES_LOTAD, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
+    return CreateMonPicSprite_Affine(SPECIES_KINGLER, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
 }
 
 static void AddBirchSpeechObjects(u8 taskId)
@@ -1906,7 +1927,7 @@ static void AddBirchSpeechObjects(u8 taskId)
     gSprites[brendanSpriteId].invisible = TRUE;
     gSprites[brendanSpriteId].oam.priority = 0;
     gTasks[taskId].tBrendanSpriteId = brendanSpriteId;
-    maySpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_MAY), 120, 60, 0, &gDecompressionBuffer[TRAINER_PIC_SIZE]);
+    maySpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_RS_MAY), 120, 60, 0, &gDecompressionBuffer[TRAINER_PIC_SIZE]);
     gSprites[maySpriteId].callback = SpriteCB_Null;
     gSprites[maySpriteId].invisible = TRUE;
     gSprites[maySpriteId].oam.priority = 0;

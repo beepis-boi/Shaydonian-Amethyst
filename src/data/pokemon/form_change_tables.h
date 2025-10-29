@@ -73,6 +73,15 @@ static const struct FormChange sPikachuFormChangeTable[] =
 };
 #endif //P_FAMILY_PIKACHU
 
+#if P_FAMILY_ZUBAT
+static const struct FormChange sCrobatFormChangeTable[] = {
+    #if P_PRIMAL_REVERSIONS
+    {FORM_CHANGE_BATTLE_PRIMAL_REVERSION,   SPECIES_CROBAT_MYSTIC, ITEM_BLUE_ORB},
+    #endif
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_ZUBAT
+
 #if P_FAMILY_MEOWTH
 static const struct FormChange sMeowthFormChangeTable[] =
 {

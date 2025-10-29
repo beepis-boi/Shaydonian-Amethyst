@@ -168,6 +168,16 @@ static const u16 sNinetalesFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_VULPIX
 
+#if P_FAMILY_ZUBAT
+static const u16 sCrobatFormSpeciesIdTable[] = {
+    SPECIES_CROBAT,
+    #if P_PRIMAL_REVERSIONS
+    SPECIES_CROBAT_MYSTIC,
+    #endif
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_ZUBAT
+
 #if P_FAMILY_DIGLETT
 static const u16 sDiglettFormSpeciesIdTable[] = {
     SPECIES_DIGLETT,

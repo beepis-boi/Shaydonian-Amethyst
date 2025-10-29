@@ -5395,6 +5395,9 @@ static bool32 TryDoMoveEffectsBeforeMoves(void)
                 case MOVE_BEAK_BLAST:
                     BattleScriptExecute(BattleScript_BeakBlastSetUp);
                     return TRUE;
+                case MOVE_EERIE_PLASMA:
+                    BattleScriptExecute(BattleScript_EeriePlasmaSetUp);
+                    return TRUE;
                 case MOVE_SHELL_TRAP:
                     BattleScriptExecute(BattleScript_ShellTrapSetUp);
                     return TRUE;

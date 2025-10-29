@@ -1,14 +1,14 @@
 gText_AppealNumWhichMoveWillBePlayed::
-	.string "Appeal no. {STR_VAR_1}!\n"
-	.string "Which move will be played?$"
+	.string "Question no. {STR_VAR_1}!\n"
+	.string "Top 8 answers on the board!$"
 
 gText_AppealNumButItCantParticipate::
-	.string "Appeal no. {STR_VAR_1}!\n"
+	.string "Question no. {STR_VAR_1}!\n"
 	.string "But it can't participate!$"
 
 gText_MonAppealedWithMove::
-	.string "{STR_VAR_1} appealed with\n"
-	.string "{STR_VAR_2}!$"
+	.string "{STR_VAR_1} answered with\n"
+	.string "{STR_VAR_2}! Survey says?$"
 
 gText_MonWasWatchingOthers::
 	.string "{STR_VAR_1} was watching\n"
@@ -16,7 +16,7 @@ gText_MonWasWatchingOthers::
 
 gText_AllOutOfAppealTime::
 	.string "We're all out of\n"
-	.string "Appeal Time!{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}$"
+	.string "time!{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}$"
 
 @ Appeal result texts
 

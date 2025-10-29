@@ -56,6 +56,7 @@
 #include "constants/trainers.h"
 #include "constants/union_room.h"
 #include "constants/weather.h"
+#include "constants/flags.h"
 
 #define FRIENDSHIP_EVO_THRESHOLD ((P_FRIENDSHIP_EVO_THRESHOLD >= GEN_9) ? 160 : 220)
 
@@ -5373,6 +5374,13 @@ bool32 IsSpeciesInHoennDex(u16 species)
 
 u16 GetBattleBGM(void)
 {
+    u8 badgeCount = 0;
+    u32 i;
+    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
+    {
+        if (FlagGet(i))
+            badgeCount++;
+    }
     if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
     {
         switch (GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL))
@@ -5424,7 +5432,7 @@ u16 GetBattleBGM(void)
             if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
                 return MUS_VS_RIVAL;
             if (!StringCompare(GetTrainerNameFromId(gTrainerBattleOpponent_A), gText_BattleWallyName))
-                return MUS_VS_TRAINER;
+                return MUS_VS_ELI;
             return MUS_VS_RIVAL;
         case TRAINER_CLASS_ELITE_FOUR:
             return MUS_VS_ELITE_FOUR;
@@ -5437,8 +5445,25 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_PYRAMID_KING:
             return MUS_VS_FRONTIER_BRAIN;
         default:
+        if(GetTrainerPartyFromId(gTrainerBattleOpponent_A)[1].lvl > 39)
+        {
+            return MUS_VS_CHAMPION;
+        }
+        else if(GetTrainerPartyFromId(gTrainerBattleOpponent_A)[1].lvl > 19)
+        {
+            return MUS_VS_AQUA_MAGMA;
+        }
+        else
             return MUS_VS_TRAINER;
         }
+    }
+    else if(GetMonData(&gEnemyParty[0], MON_DATA_LEVEL, NULL) > 39)
+    {
+        return MUS_VS_KYOGRE_GROUDON;
+    }
+    else if(GetMonData(&gEnemyParty[0], MON_DATA_LEVEL, NULL) > 19)
+    {
+        return MUS_VS_WILD_C2;
     }
     else
         return MUS_VS_WILD;

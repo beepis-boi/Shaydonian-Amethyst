@@ -4911,6 +4911,17 @@ const struct SpriteTemplate gTectonicRageExplosionSpriteTemplate =
     .callback = AnimSpriteOnMonPos
 };
 
+const struct SpriteTemplate gRumblingReefSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_ROCKS,
+    .paletteTag = ANIM_TAG_PINK_HEART_2,
+    .oam = &gOamData_AffineDouble_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sSpriteAffineAnimTable_LargeHailRock,
+    .callback = SpriteCB_FallingObject
+};
+
 // continental crush
 const struct SpriteTemplate gContinentalCrushNeedleArmSpriteTemplate =
 {

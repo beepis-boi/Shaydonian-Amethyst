@@ -1262,6 +1262,10 @@ SECTIONS {
         sound/songs/midi/ph_nurse_blend.o(.rodata);
         sound/songs/midi/ph_nurse_held.o(.rodata);
         sound/songs/midi/ph_nurse_solo.o(.rodata);
+        sound/songs/midi/mus_vs_eli.o(.rodata);
+        sound/songs/midi/mus_vs_wild_c2.o(.rodata);
+        sound/songs/midi/mus_vs_trainer_c2.o(.rodata);
+        sound/songs/midi/mus_vs_maxwage.o(.rodata);
     } > ROM =0
 
     lib_rodata :

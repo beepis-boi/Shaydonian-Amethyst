@@ -1262,3 +1262,15 @@ $(MID_SUBDIR)/se_m_leer.s: %.s: %.mid
 
 $(MID_SUBDIR)/se_dex_search.s: %.s: %.mid
 	$(MID) $< $@ -E -R$(STD_REVERB) -G127 -v100 -P5
+
+$(MID_SUBDIR)/mus_vs_eli.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G125 -V080 -P1
+
+$(MID_SUBDIR)/mus_vs_wild_c2.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G125 -V080 -P1
+
+$(MID_SUBDIR)/mus_vs_trainer_c2.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G125 -V080 -P1
+
+$(MID_SUBDIR)/mus_vs_maxwage.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G125 -V080 -P1

@@ -2254,6 +2254,10 @@
 	various \battler, VARIOUS_SET_BEAK_BLAST
 	.endm
 
+	.macro seteerieplasma battler:req
+	various \battler, VARIOUS_SET_EERIE_PLASMA
+	.endm
+
 	.macro swapsidestatuses
 	various BS_ATTACKER, VARIOUS_SWAP_SIDE_STATUSES
 	.endm

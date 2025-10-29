@@ -637,11 +637,13 @@ Cry_Zubat::
 Cry_Golbat::
 	.incbin "sound/direct_sound_samples/cries/golbat.bin"
 
-.if P_GEN_2_CROSS_EVOS == TRUE
 	.align 2
 Cry_Crobat::
 	.incbin "sound/direct_sound_samples/cries/crobat.bin"
-.endif @ P_GEN_2_CROSS_EVOS
+	.align 2
+Cry_Crobat_Mystic::
+	.incbin "sound/direct_sound_samples/cries/crobat.bin"
+
 .endif @ P_FAMILY_ZUBAT
 
 .if P_FAMILY_ODDISH == TRUE

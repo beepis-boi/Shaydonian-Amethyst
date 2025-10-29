@@ -9943,3 +9943,32 @@ BattleScript_EffectSnow::
 	call BattleScript_CheckPrimalWeather
 	setsnow
 	goto BattleScript_MoveWeatherChange
+
+BattleScript_EffectFullHealHit::
+	call BattleScript_EffectHit_Ret
+	dmgtomaxattackerhp
+	manipulatedamage DMG_CHANGE_SIGN
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	clearstatus BS_ATTACKER
+	waitstate
+	updatestatusicon BS_ATTACKER
+	waitstate
+	printstring STRINGID_PKMNENERGYDRAINED
+	waitmessage B_WAIT_TIME_LONG
+	tryfaintmon BS_TARGET
+	goto BattleScript_MoveEnd
+
+BattleScript_EeriePlasmaSetUp::
+	seteerieplasma BS_ATTACKER
+	flushtextbox
+	playanimation BS_ATTACKER, B_ANIM_EERIE_PLASMA_SETUP, NULL
+	printstring STRINGID_CHARGEPLASMA
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
+BattleScript_EeriePlasmaParalyze::
+	setbyte cMULTISTRING_CHOOSER, 0
+	copybyte gEffectBattler, gBattlerAttacker
+	call BattleScript_MoveEffectParalysis
+	return

@@ -19812,6 +19812,247 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_DYNAMAX] =
         }),
     },
 
+    [MOVE_DUPLEX_SPEAR] =
+    {
+        .name = COMPOUND_STRING("Duplex Spear"),
+        .description = COMPOUND_STRING(
+            "An attack that steals half\n"
+            "the damage inflicted."),
+            .effect = EFFECT_ABSORB,
+            .power =70,
+            .type = TYPE_STEEL,
+            .accuracy = 100,
+            .pp = 10,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_PHYSICAL,
+            .makesContact = TRUE,
+            .ignoresKingsRock = (B_UPDATED_MOVE_FLAGS == GEN_3 || B_UPDATED_MOVE_FLAGS == GEN_4),
+            .healingMove = B_HEAL_BLOCKING >= GEN_6,
+            .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+            .contestCategory = CONTEST_CATEGORY_TOUGH,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+    [MOVE_RISING_STING] =
+    {
+        .name = HANDLE_EXPANDED_MOVE_NAME("Rising Sting", "Rising Sting"),
+        .description = COMPOUND_STRING(
+            "Sting with a sharp needle.\n"
+            "May raise attack."),
+            .effect = EFFECT_HIT,
+            .power = 40,
+            .type = TYPE_BUG,
+            .accuracy = 100,
+            .pp = 20,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_PHYSICAL,
+            .makesContact = TRUE,
+            .punchingMove = TRUE,
+            .additionalEffects = ADDITIONAL_EFFECTS({
+                .moveEffect = MOVE_EFFECT_ATK_PLUS_1,
+                .self = TRUE,
+                .chance = 100,
+            }),
+            .contestEffect = CONTEST_EFFECT_BETTER_IF_SAME_TYPE,
+            .contestCategory = CONTEST_CATEGORY_TOUGH,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+
+    [MOVE_SWAMPY_SNARE] =
+    {
+        .name = COMPOUND_STRING("Swampy Snare"),
+        .description = COMPOUND_STRING(
+            "Call the wrath of the swamp\n"
+            "to ensnare your opponent."),
+            .effect = EFFECT_HIT,
+            .power =70,
+            .type = TYPE_GRASS,
+            .accuracy = 90,
+            .pp = 10,
+            .target = MOVE_TARGET_BOTH,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_SPECIAL,
+            .additionalEffects = ADDITIONAL_EFFECTS({
+                .moveEffect = MOVE_EFFECT_WRAP,
+            }),
+            .ignoresKingsRock = (B_UPDATED_MOVE_FLAGS == GEN_3 || B_UPDATED_MOVE_FLAGS == GEN_4),
+            .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+            .contestCategory = CONTEST_CATEGORY_BEAUTY,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+    [MOVE_LACERATE] =
+    {
+        .name = COMPOUND_STRING("Lacerate"),
+        .description = COMPOUND_STRING(
+            "A brutal attack which may\n"
+            "lower the foe's attack."),
+            .effect = EFFECT_HIT,
+            .power =60,
+            .type = TYPE_DARK,
+            .accuracy = 100,
+            .pp = 20,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_PHYSICAL,
+            .additionalEffects = ADDITIONAL_EFFECTS({
+                .moveEffect = MOVE_EFFECT_ATK_MINUS_1,
+                .chance = 20,
+            }),
+            .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+            .contestCategory = CONTEST_CATEGORY_COOL,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+    [MOVE_STARSTRUCK] =
+    {
+        .name = COMPOUND_STRING("Starstruck"),
+        .description = COMPOUND_STRING(
+            "Strike your foe stylishly.\n"
+            "This attack may confuse."),
+            .effect = EFFECT_HIT,
+            .power =60,
+            .type = TYPE_FAIRY,
+            .accuracy = 100,
+            .pp = 15,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_PHYSICAL,
+            .additionalEffects = ADDITIONAL_EFFECTS({
+                .moveEffect = MOVE_EFFECT_CONFUSION,
+                .chance = 30,
+            }),
+            .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+            .contestCategory = CONTEST_CATEGORY_COOL,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+    [MOVE_BRAVE_COMET] =
+    {
+        .name = COMPOUND_STRING("Brave Comet"),
+        .description = COMPOUND_STRING(
+            "Strike your foe sylishly.\n"
+            "This attack may confuse."),
+            .effect = EFFECT_HIT,
+            .power =60,
+            .type = TYPE_FAIRY,
+            .accuracy = 100,
+            .pp = 15,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_PHYSICAL,
+            .additionalEffects = ADDITIONAL_EFFECTS({
+                .moveEffect = MOVE_EFFECT_CONFUSION,
+                .chance = 30,
+            }),
+            .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+            .contestCategory = CONTEST_CATEGORY_COOL,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+    [MOVE_RED_REVERSAL] =
+    {
+        .name = COMPOUND_STRING("Red Reversal"),
+        .description = COMPOUND_STRING(
+            "Fire reversed energy. This\n"
+            "attack is always critical"),
+            .effect = EFFECT_HIT,
+            .power =60,
+            .type = TYPE_ELECTRIC,
+            .accuracy = 100,
+            .pp = 15,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_SPECIAL,
+            .alwaysCriticalHit = TRUE,
+            .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+            .contestCategory = CONTEST_CATEGORY_COOL,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+    [MOVE_BLUE_LAPSE] =
+    {
+        .name = COMPOUND_STRING("Blue Lapse"),
+        .description = COMPOUND_STRING(
+            "Attack the field with energy.\n"
+            "This attack goes first."),
+            .effect = EFFECT_HIT,
+            .power =60,
+            .type = TYPE_ELECTRIC,
+            .accuracy = 100,
+            .pp = 15,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 2,
+            .category = DAMAGE_CATEGORY_SPECIAL,
+            .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+            .contestCategory = CONTEST_CATEGORY_COOL,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+    [MOVE_CORAL_SHOT] =
+    {
+        .name = COMPOUND_STRING("Coral Shot"),
+        .description = COMPOUND_STRING(
+            "Attack the field with energy.\n"
+            "This attack goes first."),
+            .effect = EFFECT_MULTI_HIT,
+            .power = 20,
+            .type = TYPE_WATER,
+            .accuracy = 90,
+            .pp = 15,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .argument = MOVE_EFFECT_SCALE_SHOT,
+            .category = DAMAGE_CATEGORY_SPECIAL,
+            .additionalEffects = ADDITIONAL_EFFECTS({
+                .moveEffect = MOVE_EFFECT_STEALTH_ROCK,
+                .chance = 30,
+            }),
+            .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+            .contestCategory = CONTEST_CATEGORY_COOL,
+            .contestComboStarterId = 0,
+            .contestComboMoves = {0}
+    },
+
+    [MOVE_EERIE_PLASMA] =
+    {
+        .name = COMPOUND_STRING("Eerie Plasma"),
+        .description = COMPOUND_STRING(
+            "Fires streams of Ectoplasm.\n"
+            "Paralyzes foe on contact."),
+        .effect = EFFECT_EERIE_PLASMA,
+        .power = 100,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 100,
+        .pp = 15,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = -3,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .mirrorMoveBanned = TRUE,
+        .ballisticMove = TRUE,
+        .meFirstBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .instructBanned = TRUE,
+        .assistBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0}
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {
@@ -20273,6 +20514,143 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_DYNAMAX] =
         .category = DAMAGE_CATEGORY_SPECIAL,
         .ignoresTargetAbility = TRUE,
     },
+
+    [MOVE_HOLLOW_PURPLE] =
+    {
+        .name = COMPOUND_STRING("Hollow Purple"),
+        .description = sNullDescription,
+        .effect = EFFECT_HIT,
+        .power = 200,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 0,
+        .pp = 1,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+    },
+
+    [MOVE_HUNDREDFOLD_SPEAR] =
+    {
+        .name = COMPOUND_STRING("Hundredfold Spear"),
+        .description = sNullDescription,
+            .effect = EFFECT_FULL_HEAL_HIT,
+            .power =150,
+            .type = TYPE_STEEL,
+            .accuracy = 0,
+            .pp = 1,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_PHYSICAL,
+    },
+
+    [MOVE_RUMBLING_REEF] =
+    {
+        .name = COMPOUND_STRING("Rumbling Reef"),
+        .description = sNullDescription,
+            .effect = EFFECT_HIT,
+            .power = 170,
+            .type = TYPE_WATER,
+            .accuracy = 0,
+            .pp = 1,
+            .target = MOVE_TARGET_BOTH,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_SPECIAL,
+    },
+
+    [MOVE_CHRISTMAS_CATASTROPHE] =
+    {
+        .name = COMPOUND_STRING("Christmas Catastrophe"),
+        .description = sNullDescription,
+        .effect = EFFECT_HIT_ENEMY_HEAL_ALLY,
+        .power = 150,
+        .type = TYPE_ICE,
+        .accuracy = 0,
+        .pp = 1,
+        .target = MOVE_TARGET_FOES_AND_ALLY,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+    },
+
+    [MOVE_DELUGE_SLURRY] =
+    {
+        .name = COMPOUND_STRING("Deluge Slurry"),
+        .description = sNullDescription,
+        .effect = EFFECT_TWO_TYPED_MOVE,
+        .power = 150,
+        .type = TYPE_ICE,
+        .accuracy = 0,
+        .pp = 1,
+        .target = MOVE_TARGET_FOES_AND_ALLY,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = TYPE_WATER,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_SPD_MINUS_2,
+            .chance = 100,
+        }),
+    },
+
+    [MOVE_PENUMBRUM_SUSANOO] =
+    {
+        .name = COMPOUND_STRING("Penumbram Susanoo"),
+        .description = sNullDescription,
+            .effect = EFFECT_HIT,
+            .power = 180,
+            .type = TYPE_GHOST,
+            .accuracy = 0,
+            .pp = 1,
+            .target = MOVE_TARGET_SELECTED,
+            .priority = 0,
+            .category = DAMAGE_CATEGORY_PHYSICAL,
+            .additionalEffects = ADDITIONAL_EFFECTS({
+                .moveEffect = MOVE_EFFECT_PREVENT_ESCAPE,
+            }),
+    },
+
+    [MOVE_NUCLEAR_MELTDOWN] =
+    {
+        .name = COMPOUND_STRING("Nuclear Meltdown"),
+        .description = sNullDescription,
+        .effect = EFFECT_BRICK_BREAK,
+        .power = 180,
+        .type = TYPE_POISON,
+        .accuracy = 0,
+        .pp = 1,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+    },
+
+    [MOVE_EXPLOSIVE_SUMMON] =
+    {
+        .name = COMPOUND_STRING("Explosive Summon"),
+        .description = sNullDescription,
+        .effect = EFFECT_PSYWAVE,
+        .power = 1,
+        .type = TYPE_DRAGON,
+        .accuracy = 0,
+        .pp = 1,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .strikeCount = 10,
+    },
+
+    [MOVE_WORM_HELL] =
+    {
+        .name = COMPOUND_STRING("Worm Hell"),
+        .description = sNullDescription,
+        .effect = EFFECT_MAX_MOVE,
+        .power = 140,
+        .type = TYPE_GHOST,
+        .accuracy = 0,
+        .pp = 1,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = MAX_EFFECT_ELECTRIC_TERRAIN,
+    },
+
     [MOVE_SOUL_STEALING_7_STAR_STRIKE] =
     {
         .name = COMPOUND_STRING("Soul Stealing 7 Star Strike"),

@@ -97,6 +97,16 @@ static const struct SignatureZMove sSignatureZMoves[] =
     {SPECIES_PIKACHU,                 ITEM_PIKANIUM_Z,           MOVE_VOLT_TACKLE,         MOVE_CATASTROPIKA},
     {SPECIES_EEVEE,                   ITEM_EEVIUM_Z,             MOVE_LAST_RESORT,         MOVE_EXTREME_EVOBOOST},
     {SPECIES_SNORLAX,                 ITEM_SNORLIUM_Z,           MOVE_GIGA_IMPACT,         MOVE_PULVERIZING_PANCAKE},
+    {SPECIES_INFINITUM,               ITEM_SNORLIUM_Z,           MOVE_RED_REVERSAL,         MOVE_HOLLOW_PURPLE},
+    {SPECIES_INFINITUM,               ITEM_SNORLIUM_Z,           MOVE_BLUE_LAPSE,         MOVE_HOLLOW_PURPLE},
+    {SPECIES_BEEDRILL,                ITEM_SNORLIUM_Z,           MOVE_DUPLEX_SPEAR,         MOVE_HUNDREDFOLD_SPEAR},
+    {SPECIES_PARASECT,               ITEM_SNORLIUM_Z,           MOVE_CORAL_SHOT,         MOVE_RUMBLING_REEF},
+    {SPECIES_DUGTRIO,               ITEM_SNORLIUM_Z,           MOVE_PRESENT,         MOVE_CHRISTMAS_CATASTROPHE},
+    {SPECIES_LUDICOLO,               ITEM_SNORLIUM_Z,           MOVE_BLIZZARD,         MOVE_DELUGE_SLURRY},
+    {SPECIES_HARIYAMA,               ITEM_SNORLIUM_Z,           MOVE_SHADOW_PUNCH,         MOVE_PENUMBRUM_SUSANOO},
+    {SPECIES_PANPOUR,               ITEM_SNORLIUM_Z,           MOVE_SLUDGE_WAVE,         MOVE_NUCLEAR_MELTDOWN},
+    {SPECIES_CARBINK,               ITEM_SNORLIUM_Z,           MOVE_DRACO_METEOR,         MOVE_EXPLOSIVE_SUMMON},
+    {SPECIES_DUSTOX,               ITEM_SNORLIUM_Z,           MOVE_EERIE_PLASMA,         MOVE_WORM_HELL},
 };
 
 static const u8 sText_ResetStats[] = _("Reset Lowered Stats");

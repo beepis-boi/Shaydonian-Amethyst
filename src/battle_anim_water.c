@@ -1038,6 +1038,9 @@ void AnimTask_CreateSurfWave(u8 taskId)
     case ANIM_SURF_PAL_SLUDGE_WAVE:
         LoadCompressedPalette(gBattleAnimBgPalette_SludgeWave, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
         break;
+    case ANIM_SURF_PAL_SLURRY:
+        LoadCompressedPalette(gBattleAnimBgPalette_Slurry, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
+        break;
     }
 
     taskId2 = CreateTask(AnimTask_SurfWaveScanlineEffect, gTasks[taskId].priority + 1);

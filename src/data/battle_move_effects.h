@@ -2230,4 +2230,16 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
+
+    [EFFECT_FULL_HEAL_HIT] =
+    {
+        .battleScript = BattleScript_EffectFullHealHit,
+        .battleTvScore = 4,
+    },
+
+    [EFFECT_EERIE_PLASMA] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
 };

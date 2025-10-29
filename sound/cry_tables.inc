@@ -100,6 +100,7 @@ gCryTable::
 	cry Cry_Golbat
 .if P_GEN_2_CROSS_EVOS == TRUE
 	cry Cry_Crobat
+	cry Cry_Crobat_Mystic
 .endif @ P_GEN_2_CROSS_EVOS
 .endif @ P_FAMILY_ZUBAT
 .if P_FAMILY_ODDISH == TRUE
@@ -2526,6 +2527,7 @@ gCryTable_Reverse::
 	cry_reverse Cry_Golbat
 .if P_GEN_2_CROSS_EVOS == TRUE
 	cry_reverse Cry_Crobat
+	cry_reverse Cry_Crobat_Mystic
 .endif @ P_GEN_2_CROSS_EVOS
 .endif @ P_FAMILY_ZUBAT
 .if P_FAMILY_ODDISH == TRUE
